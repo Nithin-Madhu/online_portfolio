@@ -77,7 +77,7 @@ function App() {
             <div className="eyebrow"><span className="status-dot" /> SOFTWARE ENGINEER <span className="eyebrow-line" /> BENGALURU, IN</div>
             <h1>I make complex<br />systems feel <span className="serif-accent">simple.</span></h1>
             <p className="hero-description">I’m <strong>Nithin Madhu</strong> — a backend engineer building dependable services, useful APIs, and products people can trust.</p>
-            <div className="hero-cta"><a href="#experience" className="button button-dark">See what I do <ArrowDownRight size={17} /></a><a className="text-link" href="/Nithin-Madhu-Resume.pdf" download>Résumé <ArrowDown size={15} /></a></div>
+            <div className="hero-cta"><a href="#experience" className="button button-dark">See what I do <ArrowDownRight size={17} /></a><a className="text-link" href="/NithinMadhu.pdf" download>Résumé <ArrowDown size={15} /></a></div>
             <div className="hero-footnote"><span className="line" /> JAVA · SPRING · DISTRIBUTED SYSTEMS</div>
           </div>
           <div className="hero-visual reveal" role="img" aria-label="A chart showing an API response time improvement from 850 to 765 milliseconds">
