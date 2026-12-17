@@ -36,7 +36,7 @@ const skillGroups = [
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [dark, setDark] = useState(false)
-  const [activeRole, setActiveRole] = useState<string | null>('Tech Mahindra')
+  const [openRoles, setOpenRoles] = useState<string[]>(['Tech Mahindra'])
   const closeMenu = () => setMenuOpen(false)
 
   useEffect(() => {
@@ -99,7 +99,7 @@ function App() {
         <section className="experience-section section-wrap" id="experience">
           <div className="section-kicker"><span>02</span><span className="kicker-line" /> THE JOURNEY</div>
           <div className="section-heading reveal"><h2>Experience that<br /><span className="serif-accent">moves things forward.</span></h2><p>From production operations to high-performance microservices, every chapter has been about making systems better.</p></div>
-          <div className="timeline">{experience.map((item) => { const expanded = activeRole === item.company; return <article className={`timeline-item reveal ${expanded ? 'expanded' : ''}`} key={item.company}><div className="timeline-side"><span className={item.current ? 'timeline-marker active' : 'timeline-marker'} /><span className="timeline-date">{item.date}</span></div><div className="timeline-content"><button className="timeline-trigger" aria-expanded={expanded} onClick={() => setActiveRole(expanded ? null : item.company)}><span><span className="role-title">{item.role}</span><span className="company">{item.company}<span> · </span>{item.location}</span></span><span className={expanded ? 'timeline-toggle is-open' : 'timeline-toggle'}>{expanded ? '−' : '+'}</span></button>{item.current && <span className="current-pill"><span className="status-dot" /> CURRENT</span>}{expanded && <div className="role-details"><p className="role-intro">{item.intro}</p><ul>{item.points.map(point => <li key={point}><Check size={15} />{point}</li>)}</ul></div>}</div></article> })}</div>
+          <div className="timeline reveal">{experience.map((item) => { const expanded = openRoles.includes(item.company); return <article className={`timeline-item ${expanded ? 'expanded' : ''}`} key={item.company}><div className="timeline-side"><span className={item.current ? 'timeline-marker active' : 'timeline-marker'} /><span className="timeline-date">{item.date}</span></div><div className="timeline-content"><button className="timeline-trigger" aria-expanded={expanded} onClick={() => setOpenRoles((roles) => expanded ? roles.filter((role) => role !== item.company) : [...roles, item.company])}><span><span className="role-title">{item.role}</span><span className="company">{item.company}<span> · </span>{item.location}</span></span><span className={expanded ? 'timeline-toggle is-open' : 'timeline-toggle'}>{expanded ? '−' : '+'}</span></button>{item.current && <span className="current-pill"><span className="status-dot" /> CURRENT</span>}{expanded && <div className="role-details"><p className="role-intro">{item.intro}</p><ul>{item.points.map(point => <li key={point}><Check size={15} />{point}</li>)}</ul></div>}</div></article> })}</div>
         </section>
 
         <section className="projects-section section-wrap" id="projects">
