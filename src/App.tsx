@@ -41,6 +41,10 @@ function App() {
 
   useEffect(() => {
     const elements = document.querySelectorAll('.reveal')
+    if (typeof IntersectionObserver === 'undefined') {
+      elements.forEach((element) => element.classList.add('is-visible'))
+      return
+    }
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -57,13 +61,13 @@ function App() {
     <div className={dark ? 'site dark' : 'site'}>
       <header className="header">
         <a href="#home" className="brand" onClick={closeMenu} aria-label="Nithin Madhu home">NM<span>.</span></a>
-        <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
+        <nav id="main-navigation" className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
           <a href="#about" onClick={closeMenu}>About</a><a href="#experience" onClick={closeMenu}>Experience</a><a href="#projects" onClick={closeMenu}>Projects</a><a href="#skills" onClick={closeMenu}>Skills</a>
         </nav>
         <div className="header-actions">
           <button className="theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
           <a className="header-contact" href="mailto:madhunithin8@gmail.com">Let’s talk <ArrowUpRight size={15} /></a>
-          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
+          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
         </div>
       </header>
 
@@ -99,15 +103,15 @@ function App() {
         <section className="experience-section section-wrap" id="experience">
           <div className="section-kicker"><span>02</span><span className="kicker-line" /> THE JOURNEY</div>
           <div className="section-heading reveal"><h2>Experience that<br /><span className="serif-accent">moves things forward.</span></h2><p>From production operations to high-performance microservices, every chapter has been about making systems better.</p></div>
-          <div className="timeline reveal">{experience.map((item) => { const expanded = openRoles.includes(item.company); return <article className={`timeline-item ${expanded ? 'expanded' : ''}`} key={item.company}><div className="timeline-side"><span className={item.current ? 'timeline-marker active' : 'timeline-marker'} /><span className="timeline-date">{item.date}</span></div><div className="timeline-content"><button className="timeline-trigger" aria-expanded={expanded} onClick={() => setOpenRoles((roles) => expanded ? roles.filter((role) => role !== item.company) : [...roles, item.company])}><span><span className="role-title">{item.role}</span><span className="company">{item.company}<span> · </span>{item.location}</span></span><span className={expanded ? 'timeline-toggle is-open' : 'timeline-toggle'}>{expanded ? '−' : '+'}</span></button>{item.current && <span className="current-pill"><span className="status-dot" /> CURRENT</span>}{expanded && <div className="role-details"><p className="role-intro">{item.intro}</p><ul>{item.points.map(point => <li key={point}><Check size={15} />{point}</li>)}</ul></div>}</div></article> })}</div>
+          <div className="timeline reveal">{experience.map((item) => { const expanded = openRoles.includes(item.company); return <article className={`timeline-item ${expanded ? 'expanded' : ''}`} key={item.company}><div className="timeline-side"><span className={item.current ? 'timeline-marker active' : 'timeline-marker'} /><span className="timeline-date">{item.date}</span></div><div className="timeline-content"><button type="button" className="timeline-trigger" aria-expanded={expanded} onClick={() => setOpenRoles((roles) => expanded ? roles.filter((role) => role !== item.company) : [...roles, item.company])}><span className="role-copy"><span className="role-title-row"><span className="role-title">{item.role}</span>{item.current && <span className="current-pill"><span className="status-dot" /> CURRENT</span>}</span><span className="company">{item.company}<span> · </span>{item.location}</span></span><span className={expanded ? 'timeline-toggle is-open' : 'timeline-toggle'}>{expanded ? '−' : '+'}</span></button>{expanded && <div className="role-details"><p className="role-intro">{item.intro}</p><ul>{item.points.map(point => <li key={point}><Check size={15} />{point}</li>)}</ul></div>}</div></article> })}</div>
         </section>
 
         <section className="projects-section section-wrap" id="projects">
           <div className="section-kicker"><span>03</span><span className="kicker-line" /> SELECTED PROJECTS</div>
           <div className="section-heading projects-heading"><h2>Built with care.<br /><span className="serif-accent">Made to be useful.</span></h2><p>Side projects that explore secure architecture, service boundaries, and the developer experience.</p></div>
           <div className="project-grid">
-            <article className="project-card bookstore reveal"><div className="project-visual"><div className="book-stack"><div className="book book-one"><span>THE<br />SYSTEMS<br />BOOK</span><i /></div><div className="book book-two"><span>READ<br />BETTER</span><i /></div><div className="book book-three"><span>BUILD<br />THINGS</span><i /></div></div><div className="visual-caption">A SMALL WORLD OF STORIES</div><span className="project-index">01 / 02</span></div><div className="project-info"><div className="project-type">FULL-STACK · MICROSERVICES</div><div className="project-title-row"><h3>Bookstore Application</h3><ArrowUpRight size={20} /></div><p>A service-based bookstore with secure, role-aware access and a responsive server-rendered storefront.</p><div className="tag-list"><span>Spring Boot</span><span>Spring Cloud</span><span>Keycloak</span><span>Docker</span><span>PostgreSQL</span></div><div className="project-details"><div><b>03</b><small>INDEPENDENT SERVICES</small></div><div><b>OAuth 2.0</b><small>AUTHENTICATION</small></div><div><b>OpenAPI</b><small>DOCUMENTED APIs</small></div></div></div></article>
-            <article className="project-card auth reveal"><div className="project-visual"><div className="auth-orbit orbit-a" /><div className="auth-orbit orbit-b" /><div className="auth-lock"><ShieldCheck size={35} /><span>JWT</span></div><div className="token token-left">ACCESS TOKEN</div><div className="token token-right">REFRESH TOKEN</div><div className="visual-caption">TRUST, BUILT INTO THE FLOW</div><span className="project-index">02 / 02</span></div><div className="project-info"><div className="project-type">SECURITY · API DESIGN</div><div className="project-title-row"><h3>Secure Authentication Service</h3><ArrowUpRight size={20} /></div><p>A stateless authentication service with refresh-token flow, role-based authorization, and protected endpoints.</p><div className="tag-list"><span>Spring Security</span><span>JWT</span><span>Spring Data JPA</span><span>PostgreSQL</span><span>Docker</span></div><div className="project-details"><div><b>Stateless</b><small>SESSION DESIGN</small></div><div><b>RBAC</b><small>ACCESS CONTROL</small></div><div><b>Swagger</b><small>API EXPLORATION</small></div></div></div></article>
+            <article className="project-card bookstore reveal"><div className="project-visual"><div className="book-stack"><div className="book book-one"><span>THE<br />SYSTEMS<br />BOOK</span><i /></div><div className="book book-two"><span>READ<br />BETTER</span><i /></div><div className="book book-three"><span>BUILD<br />THINGS</span><i /></div></div><div className="visual-caption">A SMALL WORLD OF STORIES</div><span className="project-index">01 / 02</span></div><div className="project-info"><div className="project-type">FULL-STACK · MICROSERVICES</div><div className="project-title-row"><h3>Bookstore Application</h3></div><p>A service-based bookstore with secure, role-aware access and a responsive server-rendered storefront.</p><div className="tag-list"><span>Spring Boot</span><span>Spring Cloud</span><span>Keycloak</span><span>Docker</span><span>PostgreSQL</span></div><div className="project-details"><div><b>03</b><small>INDEPENDENT SERVICES</small></div><div><b>OAuth 2.0</b><small>AUTHENTICATION</small></div><div><b>OpenAPI</b><small>DOCUMENTED APIs</small></div></div></div></article>
+            <article className="project-card auth reveal"><div className="project-visual"><div className="auth-orbit orbit-a" /><div className="auth-orbit orbit-b" /><div className="auth-lock"><ShieldCheck size={35} /><span>JWT</span></div><div className="token token-left">ACCESS TOKEN</div><div className="token token-right">REFRESH TOKEN</div><div className="visual-caption">TRUST, BUILT INTO THE FLOW</div><span className="project-index">02 / 02</span></div><div className="project-info"><div className="project-type">SECURITY · API DESIGN</div><div className="project-title-row"><h3>Secure Authentication Service</h3></div><p>A stateless authentication service with refresh-token flow, role-based authorization, and protected endpoints.</p><div className="tag-list"><span>Spring Security</span><span>JWT</span><span>Spring Data JPA</span><span>PostgreSQL</span><span>Docker</span></div><div className="project-details"><div><b>Stateless</b><small>SESSION DESIGN</small></div><div><b>RBAC</b><small>ACCESS CONTROL</small></div><div><b>Swagger</b><small>API EXPLORATION</small></div></div></div></article>
           </div>
         </section>
 
@@ -127,4 +131,5 @@ function App() {
 }
 
 export default App
+
 
